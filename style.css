@@ -6,22 +6,50 @@ html, body {
   overflow: hidden;
 }
 
+/* apila el contenido en columna: header arriba, canvas abajo */
 body {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1.5rem;
 }
 
+/* --- título y leyenda --- */
+header {
+  text-align: center;
+  color: #eee;
+  font-family: Georgia, "Times New Roman", serif;
+  max-width: 70ch;
+  padding: 0 1rem;
+}
+
+header h1 {
+  font-weight: normal;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.leyenda {
+  margin: 0.6em 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+/* --- ventana de visualización (canvas de p5) ---
+   se dibuja a 1280x720 pero se muestra escalada, manteniendo la proporción */
 canvas {
   display: block;
   width: auto !important;   /* necesario: p5 le pone tamaño fijo inline */
   height: auto !important;
-  max-width: 80vw;          /* antes 100vw → más chica */
-  max-height: 75vh;         /* antes 100vh */
+  max-width: 80vw;
+  max-height: 65vh;
   border-radius: 16px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
+/* --- pantalla de inicio --- */
 #inicio {
   position: fixed;
   inset: 0;
