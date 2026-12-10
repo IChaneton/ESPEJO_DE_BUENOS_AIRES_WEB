@@ -1,11 +1,19 @@
 /* Estilos de la página de inicio (la obra usa style.css) */
 
 :root {
-  --fondo: #111;
-  --texto: #e6e6e6;
-  --tenue: #9a9a9a;
-  --acento: #8fb8d8; /* azul vidrio */
+  --fondo: #0f1411;        /* negro con un dejo verde */
+  --texto: #e4ebe3;        /* blanco levemente verdoso */
+  --tenue: #8fa898;        /* gris verdoso: epígrafes, autor, pie */
+  --acento: #6fd47c;       /* verde principal: subtítulos, estado, viñetas */
+  --acento-suave: #6fd47c33; /* el mismo verde, transparente (bordes, selección) */
+  --linea: #243028;        /* líneas divisorias */
   --serif: Georgia, "Times New Roman", serif;
+}
+
+/* texto seleccionado con el mouse */
+::selection {
+  background: var(--acento-suave);
+  color: #fff;
 }
 
 * {
@@ -33,12 +41,12 @@ body {
   padding: 0 6vw 12vh;
   /* la imagen de ejemplo de fondo, oscurecida hacia abajo para que se lea el título */
   background:
-    linear-gradient(to bottom, rgba(17, 17, 17, 0.2), rgba(17, 17, 17, 0.95)),
+    linear-gradient(to bottom, rgba(15, 20, 17, 0.25), rgba(15, 20, 17, 0.95)),
     url("img/ejemplo_resultado.jpg") center / cover no-repeat;
 }
 
 .portada-texto {
-  max-width: 40rem;
+  max-width: 60rem;
 }
 
 .estado {
@@ -50,7 +58,6 @@ body {
 }
 .estado.minuscula{
   text-transform: lowercase;
-  color: gold;
 }
 
 .portada h1 {
@@ -64,6 +71,7 @@ body {
 .autor {
   margin: 0 0 2rem;
   font-style: italic;
+  text-align: right;
   color: var(--tenue);
 }
 
@@ -71,9 +79,9 @@ body {
 .boton {
   display: inline-block;
   padding: 0.8em 1.6em;
-  border: 1px solid var(--texto);
+  border: 1px solid var(--acento);
   border-radius: 999px;
-  color: var(--texto);
+  color: var(--acento);
   text-decoration: none;
   letter-spacing: 0.04em;
   transition: background 0.2s, color 0.2s;
@@ -81,7 +89,7 @@ body {
 
 .boton:hover,
 .boton:focus-visible {
-  background: var(--texto);
+  background: var(--acento);
   color: var(--fondo);
 }
 
@@ -101,7 +109,8 @@ h2 {
   font-size: 1.9rem;
   margin: 0 0 1.5rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--linea);
+  color: var(--acento); /* subtítulos en verde */
 }
 
 /* cuerpo de texto justificado; hyphens corta palabras en español para evitar huecos grandes */
@@ -132,6 +141,10 @@ ul ul {
 
 li {
   margin-bottom: 0.4rem;
+}
+
+li::marker {
+  color: var(--acento); /* viñetas en verde */
 }
 
 /* --- imágenes con epígrafe --- */
@@ -169,5 +182,5 @@ footer {
   text-align: center;
   font-size: 0.85rem;
   color: var(--tenue);
-  border-top: 1px solid #222;
+  border-top: 1px solid var(--linea);
 }

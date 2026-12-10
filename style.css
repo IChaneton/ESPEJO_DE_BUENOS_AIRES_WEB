@@ -1,8 +1,25 @@
+/* Estilos de la obra (obra.html). Misma paleta que inicio.css */
+
+:root {
+  --fondo: #0f1411;          /* negro con un dejo verde */
+  --texto: #e4ebe3;          /* blanco levemente verdoso */
+  --tenue: #8fa898;          /* gris verdoso */
+  --acento: #6fd47c;         /* verde principal */
+  --acento-suave: #6fd47c33; /* el mismo verde, transparente */
+  --linea: #243028;          /* líneas divisorias */
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+::selection {
+  background: var(--acento-suave);
+  color: #fff;
+}
+
 html, body {
   margin: 0;
   padding: 0;
   height: 100%;
-  background: #111;
+  background: var(--fondo);
   overflow: hidden;
 }
 
@@ -13,29 +30,42 @@ body {
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
+  color: var(--texto);
+  font-family: var(--serif);
 }
 
 /* --- título y leyenda --- */
 header {
   text-align: center;
-  color: #eee;
-  font-family: Georgia, "Times New Roman", serif;
   max-width: 70ch;
   padding: 0 1rem;
 }
-.volver { color: #9a9a9a; text-decoration: none; font-size: 0.9rem; }
-.volver:hover { color: #eee; }
+
 header h1 {
   font-weight: normal;
   letter-spacing: 0.05em;
   margin: 0;
+  color: var(--acento);
 }
 
 .leyenda {
   margin: 0.6em 0 0;
   font-size: 0.95rem;
   line-height: 1.5;
-  opacity: 0.7;
+  color: var(--tenue);
+}
+
+/* link para volver a la página de inicio */
+.volver {
+  color: var(--tenue);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.volver:hover,
+.volver:focus-visible {
+  color: var(--acento);
 }
 
 /* --- ventana de visualización (canvas de p5) ---
@@ -47,7 +77,7 @@ canvas {
   max-width: 80vw;
   max-height: 65vh;
   border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--linea);
 }
 
 /* --- pantalla de inicio --- */
@@ -58,9 +88,9 @@ canvas {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(17, 17, 17, 0.85);
-  color: #eee;
-  font-family: Georgia, "Times New Roman", serif;
+  background: rgba(15, 20, 17, 0.9);
+  color: var(--texto);
+  font-family: var(--serif);
   cursor: pointer;
   user-select: none;
   z-index: 10;
@@ -74,7 +104,7 @@ canvas {
 
 #inicio p {
   margin: 0;
-  opacity: 0.7;
+  color: var(--acento);
 }
 
 #inicio.oculto {
