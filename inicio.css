@@ -1,0 +1,169 @@
+/* Estilos de la página de inicio (la obra usa style.css) */
+
+:root {
+  --fondo: #111;
+  --texto: #e6e6e6;
+  --tenue: #9a9a9a;
+  --acento: #8fb8d8; /* azul vidrio */
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+/* --- portada --- */
+.portada {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 6vw 12vh;
+  /* la imagen de ejemplo de fondo, oscurecida hacia abajo para que se lea el título */
+  background:
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.2), rgba(17, 17, 17, 0.95)),
+    url("img/ejemplo_resultado.jpg") center / cover no-repeat;
+}
+
+.portada-texto {
+  max-width: 40rem;
+}
+
+.estado {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  color: var(--acento);
+}
+
+.portada h1 {
+  margin: 0.2em 0 0.1em;
+  font-weight: normal;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+.autor {
+  margin: 0 0 2rem;
+  font-style: italic;
+  color: var(--tenue);
+}
+
+/* --- botón a la obra --- */
+.boton {
+  display: inline-block;
+  padding: 0.8em 1.6em;
+  border: 1px solid var(--texto);
+  border-radius: 999px;
+  color: var(--texto);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, color 0.2s;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  background: var(--texto);
+  color: var(--fondo);
+}
+
+/* --- contenido --- */
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+section + section {
+  margin-top: 5rem;
+}
+
+h2 {
+  font-weight: normal;
+  font-size: 1.9rem;
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #333;
+}
+
+/* cuerpo de texto justificado; hyphens corta palabras en español para evitar huecos grandes */
+main p,
+main li {
+  text-align: justify;
+  hyphens: auto;
+}
+
+p {
+  margin: 0 0 1.2rem;
+}
+
+em {
+  font-style: italic;
+}
+
+/* listas */
+ul {
+  margin: 0 0 1.2rem;
+  padding-left: 1.5rem;
+}
+
+ul ul {
+  margin: 0.4rem 0 0.8rem;
+  list-style-type: circle;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+/* --- imágenes con epígrafe --- */
+figure {
+  margin: 2.5rem 0;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--tenue);
+  text-align: center;
+}
+
+/* --- cierre con el llamado a la obra --- */
+.cierre {
+  text-align: center; /* título y botón centrados; el párrafo queda justificado */
+}
+
+.cierre h2 {
+  border-bottom: none;
+}
+
+/* --- pie --- */
+footer {
+  padding: 2rem 1.5rem 3rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--tenue);
+  border-top: 1px solid #222;
+}

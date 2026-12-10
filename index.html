@@ -3,32 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Espejo de Buenos Aires</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- p5.js 1.x (la versión 2 cambió preload y p5.sound) -->
-  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/addons/p5.sound.min.js"></script>
-  <!-- clases -->
-  <script src="Layout.js"></script>
-  <script src="Imagen.js"></script>
-  <script src="Celda.js"></script>
-  <script src="Lineas.js"></script>
-  <!-- sketch principal -->
-  <script src="sketch.js"></script>
+  <title>Espejo de Buenos Aires · Ignacio Chaneton</title>
+  <meta name="description" content="Espejo de Buenos Aires: instalación generativa e interactiva sobre los reflejos de la ciudad en sus edificios vidriados. Proyecto de Ignacio Chaneton.">
+  <link rel="stylesheet" href="inicio.css">
 </head>
 <body>
-  <!-- título y leyenda: van encima del canvas, que p5 agrega al final del body -->
-  <header>
-    <h1>Espejo de Buenos Aires</h1>
-    <p class="leyenda">
-      Maqueta experimental para pieza interactiva
-    </p>
+
+  <!-- portada -->
+  <header class="portada">
+    <div class="portada-texto">
+      <p class="estado">Trabajo en proceso</p>
+      <h1>Espejo de Buenos Aires</h1>
+      <p class="autor">por Ignacio Chaneton</p>
+    </div>
   </header>
 
-  <!-- pantalla de inicio (no cambia) -->
-  <div id="inicio">
-    <h1>Espejo de Buenos Aires</h1>
-    <p id="mensaje">Cargando…</p>
-  </div>
+  <main>
+
+    <!-- Fundamentos y disparadores -->
+    <section>
+      <h2>Fundamentos y disparadores</h2>
+
+      <p>Una de las primeras cosas que me llamaron la atención cuando me mudé a Buenos Aires fueron los edificios vidriados. Sin embargo, campechano y todo, no era el uso desmesurado e injustificado de vidrio lo que me sorprendía, sino lo que le pasaba a la ciudad, vista a través de los cristales.</p>
+
+      <p>Me habían dicho que, para aprender a quererla, a Buenos Aires hay que caminarla mirando para arriba, que allí se conserva en relativo buen estado lo que el uso poco considerado de la ciudad todavía no mancilló.</p>
+
+      <figure>
+        <img src="img/buenos_aires.jpg" alt="Edificios de Buenos Aires reflejados en una fachada vidriada" loading="lazy">
+        <figcaption>Buenos Aires</figcaption>
+      </figure>
+
+      <p>Eso hacía entonces, y así descubrí que la majestuosidad y belleza de la arquitectura decimonónica porteña no solo prevalecía, sino que se duplicaba en su convivencia con las nuevas torres espejadas de la modernidad.</p>
+
+      <p>«<em>Los espejos y la cópula son abominables, porque multiplican el número de los hombres</em>», leen Borges y Bioy Casares en una enciclopedia apócrifa, en <em>Tlön, Uqbar, Orbis Tertius</em>. Con los edificios vidriados de Buenos Aires pasaba algo parecido, pero contrario: vistos desde la calle, los enormes espejos reticulados dejaban fuera de su imagen al hombre y, con él, todo lo «abominable». Quedaba entonces lo otro: ¿«lo virtuoso», acaso? Quedaban los edificios, más antiguos o más nuevos, más o menos vistosos, más o menos indemnes al paso del tiempo; como si por la propia circunstancia de ser vistos a través de un reflejo, de ser «imagen» (algunas veces dislocada o dividida, otras cromáticamente tergiversada), y no «cosa» real (al menos a los ojos), su propia temporalidad quedara al descubierto. Un estatus nuevo, diferente, parecía asignárseles.</p>
+
+      <p>¿Algo de esto (entre otras tantas cosas) habrá visto Bert Haanstra cuando le encargaron su documental sobre Holanda y decidió mostrar cada espacio a través de su reflejo en los ancestrales canales que los atraviesan?</p>
+
+      <figure>
+        <img src="img/espejo_de_holanda.jpg" alt="Fotograma de Espejo de Holanda, de Bert Haanstra" loading="lazy">
+        <figcaption>«Espejo de Holanda», Bert Haanstra.</figcaption>
+      </figure>
+
+      <p>Acaso este proyecto son dos cosas a la vez: quizás sea un homenaje al célebre realizador holandés, que marcó mis primeros pasos en mi carrera como director de fotografía; seguro es un homenaje a Buenos Aires, o por lo menos la remembranza de aquellas primeras imágenes que me llenaron la retina en aquel entonces.</p>
+    </section>
+
+    <!-- Idea general -->
+    <section>
+      <h2>Idea general</h2>
+
+      <p>La propuesta es construir una reproducción sintética/digital del efecto de reflejo en trama que se produce en los edificios de la ciudad. La obra es mixta en, por lo menos, dos sentidos:</p>
+
+      <ul>
+        <li>Es a la vez figurativa y no figurativa:
+          <ul>
+            <li>Figurativa, porque las imágenes de los edificios reflejados son reales, o pretenden serlo.</li>
+            <li>No figurativa, porque los edificios reflectantes están escindidos, y lo que vemos son en realidad las tramas de dichos reflejos, en perspectiva, con la consabida y sutil alteración de formas y color, típica de dicho fenómeno visual.</li>
+          </ul>
+        </li>
+        <li>Es a la vez reproductiva y generativa:
+          <ul>
+            <li>Reproductiva porque, justamente, en una de sus capas «reproduce» imágenes existentes o «reales».</li>
+            <li>Generativa porque la trama reflectante en perspectiva es construida algorítmicamente, con una cuota importante de aleatoriedad, sumada a la participación del espectador, cuyos desplazamientos frente a la pantalla condicionan y mueven en tiempo real los puntos de fuga y, por consiguiente, la configuración visual de la obra.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- llamado a la obra -->
+    <section class="cierre">
+      <h2>La maqueta</h2>
+      <p>Una versión interactiva de la obra para el navegador. Mové el mouse sobre la imagen para desplazar los puntos de fuga; hacé click o tocá cualquier tecla para generar un nuevo reflejo. Se recomienda verla con sonido, en una computadora.</p>
+      <a class="boton" href="obra.html">Ver la obra (maqueta) →</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Ignacio Chaneton · Espejo de Buenos Aires · Proyecto de instalación</p>
+  </footer>
+
 </body>
 </html>

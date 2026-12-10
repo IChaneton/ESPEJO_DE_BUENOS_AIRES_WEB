@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espejo de Buenos Aires</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- p5.js 1.x (la versión 2 cambió preload y p5.sound) -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/addons/p5.sound.min.js"></script>
+  <!-- clases -->
+  <script src="Layout.js"></script>
+  <script src="Imagen.js"></script>
+  <script src="Celda.js"></script>
+  <script src="Lineas.js"></script>
+  <!-- sketch principal -->
+  <script src="sketch.js"></script>
+</head>
+<body>
+  <!-- título y leyenda: van encima del canvas, que p5 agrega al final del body -->
+  <header>
+    <h1>Espejo de Buenos Aires</h1>
+    <p class="leyenda">
+      Maqueta experimental para pieza interactiva
+    </p>
+    <a href="index.html" class="volver">← Volver</a>
+  </header>
+
+  <!-- pantalla de inicio (no cambia) -->
+  <div id="inicio">
+    <h1>Espejo de Buenos Aires</h1>
+    <p id="mensaje">Cargando…</p>
+  </div>
+</body>
+</html>
