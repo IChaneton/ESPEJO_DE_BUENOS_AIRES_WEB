@@ -29,7 +29,7 @@ body {
 .portada {
   min-height: 100vh;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   padding: 0 6vw 12vh;
   /* la imagen de ejemplo de fondo, oscurecida hacia abajo para que se lea el título */
   background:
@@ -47,6 +47,10 @@ body {
   letter-spacing: 0.2em;
   font-size: 0.8rem;
   color: var(--acento);
+}
+.estado.minuscula{
+  text-transform: lowercase;
+  color: gold;
 }
 
 .portada h1 {
